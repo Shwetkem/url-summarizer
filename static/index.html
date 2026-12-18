@@ -1,0 +1,359 @@
+<!DOCTYPE html>
+<html lang="en" class="dark">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Pith — Read less. Know more.</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'accent': '#14B8A6',
+        'on-accent': '#00201C',
+        'teal-glow': '#005048',
+        'light-primary': '#1F6A60',
+        'light-on-primary': '#E2FFF8',
+        'light-primary-container': '#A9F0E3',
+        'light-on-primary-container': '#085C53',
+        'light-secondary': '#4B645F',
+        'light-on-secondary': '#E3FFF8',
+        'light-secondary-container': '#CCE8E2',
+        'light-on-secondary-container': '#3E5752',
+        'light-tertiary': '#336577',
+        'light-on-tertiary': '#F2FAFF',
+        'light-tertiary-container': '#B2E4FA',
+        'light-on-tertiary-container': '#205466',
+        'light-error': '#A83836',
+        'light-on-error': '#FFF7F6',
+        'light-error-container': '#FA746F',
+        'light-on-error-container': '#6E0A12',
+        'light-background': '#F6FAF8',
+        'light-on-background': '#2A3432',
+        'light-surface': '#F6FAF8',
+        'light-surface-dim': '#D1DCD9',
+        'light-surface-bright': '#F6FAF8',
+        'light-surface-container-lowest': '#FFFFFF',
+        'light-surface-container-low': '#EEF5F2',
+        'light-surface-container': '#E7F0ED',
+        'light-surface-container-high': '#E1EAE7',
+        'light-surface-container-highest': '#DAE5E1',
+        'light-on-surface': '#2A3432',
+        'light-surface-variant': '#DAE5E1',
+        'light-on-surface-variant': '#56615F',
+        'light-outline': '#727D7A',
+        'light-outline-variant': '#A9B4B1',
+        'light-inverse-surface': '#0A0F0E',
+        'light-inverse-on-surface': '#999E9C',
+        'light-inverse-primary': '#B4FCEE',
+        'dark-primary': '#9CD1C7',
+        'dark-on-primary': '#104841',
+        'dark-primary-container': '#275B53',
+        'dark-on-primary-container': '#B8EEE3',
+        'dark-secondary': '#B1CCC6',
+        'dark-on-secondary': '#2C4540',
+        'dark-secondary-container': '#27403C',
+        'dark-on-secondary-container': '#AAC5BF',
+        'dark-tertiary': '#CFF0FF',
+        'dark-on-tertiary': '#2A5D6F',
+        'dark-tertiary-container': '#B2E4FA',
+        'dark-on-tertiary-container': '#205466',
+        'dark-error': '#FA746F',
+        'dark-on-error': '#490006',
+        'dark-error-container': '#871F21',
+        'dark-on-error-container': '#FF9993',
+        'dark-background': '#0A0F0E',
+        'dark-on-background': '#DDE8E4',
+        'dark-surface': '#0A0F0E',
+        'dark-surface-dim': '#0A0F0E',
+        'dark-surface-bright': '#242E2C',
+        'dark-surface-container-lowest': '#060908',
+        'dark-surface-container-low': '#0E1513',
+        'dark-surface-container': '#131B1A',
+        'dark-surface-container-high': '#19211F',
+        'dark-surface-container-highest': '#1E2826',
+        'dark-on-surface': '#DDE8E4',
+        'dark-surface-variant': '#1E2826',
+        'dark-on-surface-variant': '#A2ADAA',
+        'dark-outline': '#6D7875',
+        'dark-outline-variant': '#3F4A48',
+        'dark-inverse-surface': '#F6FAF8',
+        'dark-inverse-on-surface': '#515654',
+        'dark-inverse-primary': '#356860',
+      },
+      borderRadius: {
+        'sm': '4px',
+        'DEFAULT': '8px',
+        'md': '12px',
+        'lg': '16px',
+        'xl': '24px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section': '64px',
+        'page-margin': '24px',
+      },
+      fontFamily: {
+        'display': ['"Wix Madefor Display"', 'sans-serif'],
+        'headline': ['"Wix Madefor Display"', 'sans-serif'],
+        'title': ['"Instrument Sans"', 'sans-serif'],
+        'body': ['"Instrument Sans"', 'sans-serif'],
+        'label': ['"Instrument Sans"', 'sans-serif'],
+        'mono': ['"Spline Sans Mono"', 'monospace'],
+      },
+      fontSize: {
+        'display-lg': ['56px', { lineHeight: '64px', letterSpacing: '-1.5px', fontWeight: '600' }],
+        'display-lg-mobile': ['32px', { lineHeight: '40px', letterSpacing: '-0.5px', fontWeight: '600' }],
+        'headline-lg': ['36px', { lineHeight: '44px', letterSpacing: '-0.75px', fontWeight: '600' }],
+        'headline-lg-mobile': ['26px', { lineHeight: '34px', letterSpacing: '-0.25px', fontWeight: '600' }],
+        'headline-md': ['24px', { lineHeight: '32px', letterSpacing: '-0.25px', fontWeight: '600' }],
+        'title-lg': ['20px', { lineHeight: '28px', letterSpacing: '-0.15px', fontWeight: '600' }],
+        'title-md': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-lg': ['18px', { lineHeight: '28px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['15px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['13px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '600' }],
+        'label-md': ['12px', { lineHeight: '16px', letterSpacing: '0.2px', fontWeight: '500' }],
+        'label-sm': ['11px', { lineHeight: '16px', letterSpacing: '0.4px', fontWeight: '500' }],
+        'mono-sm': ['13px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '400' }],
+      },
+      transitionDuration: {
+        'state-change': '150ms',
+        'surface-enter': '250ms',
+        'surface-exit': '150ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Wix+Madefor+Display:wght@500;600;700&amp;family=Instrument+Sans:wght@400;500;600&amp;family=Spline+Sans+Mono:wght@400;500&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons {
+      display: inline-block;
+      width: 1em;
+      height: 1em;
+      line-height: 1 !important;
+      box-sizing: content-box;
+      overflow: hidden;
+      white-space: nowrap;
+      direction: ltr;
+      vertical-align: middle;
+    }
+    .hero-glow {
+      background: radial-gradient(
+        ellipse 60% 50% at 50% 12%,
+        rgba(20, 184, 166, 0.14) 0%,
+        rgba(0, 80, 72, 0.07) 42%,
+        transparent 75%
+      );
+    }
+  </style>
+</head>
+<body class="bg-light-surface dark:bg-dark-surface text-light-on-surface dark:text-dark-on-surface font-body antialiased selection:bg-accent/20 selection:text-dark-on-surface">
+  <div class="min-h-[1024px] flex flex-col relative overflow-x-hidden hero-glow" data-stitch-vh="min-h-[1024px]===min-h-screen">
+
+    <!-- Top Navigation Bar -->
+    <header class="w-full border-b border-light-outline-variant/40 dark:border-dark-outline-variant/60">
+      <div class="max-w-5xl mx-auto px-page-margin h-16 flex items-center justify-between">
+        <a href="#top" class="inline-flex items-center gap-2.5 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent rounded-sm">
+          <span class="inline-block w-2.5 h-2.5 rounded-full bg-accent" aria-hidden="true"></span>
+          <span data-design-text-token="headline-md" class="font-headline text-headline-md text-light-on-surface dark:text-dark-on-surface tracking-tight">Pith</span>
+        </a>
+        <nav aria-label="Primary" class="flex items-center gap-6">
+          <a href="#how-it-works" class="font-label text-label-md text-light-on-surface-variant dark:text-dark-on-surface-variant hover:text-light-on-surface dark:hover:text-dark-on-surface transition-colors duration-state-change ease-state-change">
+            <span data-design-text-token="label-md">How it works</span>
+          </a>
+          <a href="#privacy" class="font-label text-label-md text-light-on-surface-variant dark:text-dark-on-surface-variant hover:text-light-on-surface dark:hover:text-dark-on-surface transition-colors duration-state-change ease-state-change">
+            <span data-design-text-token="label-md">Privacy</span>
+          </a>
+        </nav>
+      </div>
+    </header>
+
+    <!-- Main Content -->
+    <main class="flex-1 w-full max-w-3xl mx-auto px-page-margin pt-section pb-section flex flex-col gap-12">
+
+      <!-- Hero Section -->
+      <section class="flex flex-col items-center text-center gap-8 pt-4">
+        <div class="flex flex-col items-center gap-4 max-w-2xl">
+          <!-- COMPONENT: typography-display -->
+          <h1 data-component-id="typography-display" data-component-type="typography" data-component-variant="display" data-design-text-token="display-lg" class="font-display text-display-lg-mobile sm:text-display-lg text-light-on-surface dark:text-dark-on-surface text-balance">Read less. Know more.</h1>
+
+          <!-- COMPONENT: typography-body -->
+          <p data-component-id="typography-body" data-component-type="typography" data-component-variant="body" data-design-text-token="body-lg" class="font-body text-body-md sm:text-body-lg text-light-on-surface-variant dark:text-dark-on-surface-variant max-w-prose text-pretty">Distill any long-form article, essay, or research post into its core thesis and key takeaways in seconds.</p>
+        </div>
+
+        <!-- Wide URL Input + Summarize Button -->
+        <form id="summarize-form" class="w-full max-w-2xl flex flex-col sm:flex-row items-stretch sm:items-center gap-3">
+          <!-- COMPONENT: input-field-icon -->
+          <label data-component-id="input-field-icon" data-component-type="input-field" data-component-variant="with-icon" class="flex-1">
+            <span data-design-text-token="label-md" class="sr-only font-label text-label-md">Article URL</span>
+            <div class="relative flex items-center w-full">
+              <span aria-hidden="true" class="material-symbols-outlined text-title-md text-light-on-surface-variant dark:text-dark-on-surface-variant absolute left-4 pointer-events-none">link</span>
+              <input id="url-input" type="url" placeholder="Paste any article URL..." inputmode="url" required class="w-full rounded-full bg-light-surface-container dark:bg-dark-surface-container border border-light-outline-variant dark:border-dark-outline-variant pl-11 pr-5 py-3.5 font-body text-body-md text-light-on-surface dark:text-dark-on-surface placeholder:text-light-on-surface-variant/60 dark:placeholder:text-dark-on-surface-variant/60 focus:border-accent focus:outline-none focus:ring-1 focus:ring-accent transition-colors duration-state-change ease-state-change">
+            </div>
+          </label>
+
+          <!-- COMPONENT: button-primary -->
+          <button id="summarize-btn" data-component-id="button-primary" data-component-type="button" data-component-variant="primary" type="submit" class="inline-flex items-center justify-center gap-2 rounded-full bg-accent text-on-accent px-7 py-3.5 font-label text-label-lg whitespace-nowrap transition-colors duration-state-change ease-state-change hover:bg-dark-primary focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent focus-visible:ring-offset-2 focus-visible:ring-offset-dark-surface active:scale-[0.99]">
+            <span data-design-text-token="label-lg">Summarize</span>
+          </button>
+        </form>
+      </section>
+
+      <!-- Loading State -->
+      <section id="loading-state" aria-label="Summarization progress" class="w-full max-w-2xl mx-auto flex justify-center hidden">
+        <!-- COMPONENT: loading-circular-2 -->
+        <div role="progressbar" data-component-id="loading-circular-2" data-component-type="loading" data-component-variant="circular" aria-label="Summarizing, this can take a minute" class="inline-flex items-center gap-3 rounded-full bg-light-surface-container-low dark:bg-dark-surface-container-low border border-light-outline-variant dark:border-dark-outline-variant px-5 py-2.5">
+          <span class="inline-block w-4 h-4 rounded-full border-2 border-light-outline-variant dark:border-dark-outline-variant border-t-accent animate-spin" aria-hidden="true"></span>
+          <span data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant dark:text-dark-on-surface-variant">Summarizing, this can take a minute</span>
+        </div>
+      </section>
+
+      <!-- Result Card -->
+      <section id="result-section" aria-label="Summary result" class="w-full max-w-2xl mx-auto hidden">
+        <!-- COMPONENT: card-action -->
+        <article data-component-id="card-action" data-component-type="card" data-component-variant="action" class="w-full rounded-lg bg-light-surface-container dark:bg-dark-surface-container border border-light-outline-variant dark:border-dark-outline-variant p-6 sm:p-8 flex flex-col gap-6">
+          <!-- SLOT: header -->
+          <header class="flex flex-col gap-2 border-b border-light-outline-variant/60 dark:border-dark-outline-variant/70 pb-5">
+            <div class="flex items-center justify-between gap-4">
+              <!-- COMPONENT: button-icon -->
+              <button id="copy-btn" data-component-id="button-icon" data-component-type="button" data-component-variant="icon" type="button" aria-label="Copy summary" class="inline-flex items-center justify-center w-8 h-8 rounded-full bg-light-surface-container-low dark:bg-dark-surface-container-low border border-light-outline-variant dark:border-dark-outline-variant text-light-on-surface-variant dark:text-dark-on-surface-variant transition-colors duration-state-change ease-state-change hover:text-light-on-surface dark:hover:text-dark-on-surface hover:border-accent focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent">
+                <span class="material-symbols-outlined text-body-md">content_copy</span>
+              </button>
+            </div>
+          </header>
+
+          <!-- SLOT: body -->
+          <div id="summary-text" class="flex flex-col gap-4"></div>
+
+          <!-- SLOT: actions -->
+          <footer class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 pt-5 border-t border-light-outline-variant/60 dark:border-dark-outline-variant/70">
+            <!-- COMPONENT: button-with-icon -->
+            <button id="reset-btn" data-component-id="button-with-icon" data-component-type="button" data-component-variant="with-icon" type="button" class="inline-flex items-center justify-center gap-2 rounded-full bg-light-surface-container-high dark:bg-dark-surface-container-high text-light-on-surface dark:text-dark-on-surface border border-light-outline-variant dark:border-dark-outline-variant px-5 py-2.5 font-label text-label-lg whitespace-nowrap transition-colors duration-state-change ease-state-change hover:border-accent hover:text-accent focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent self-start sm:self-auto">
+              <span class="material-symbols-outlined text-title-md" aria-hidden="true">refresh</span>
+              <span data-design-text-token="label-lg">Summarize another</span>
+            </button>
+          </footer>
+        </article>
+      </section>
+
+    </main>
+
+    <!-- Minimal Footer -->
+    <footer id="privacy" class="w-full border-t border-light-outline-variant/40 dark:border-dark-outline-variant/60">
+      <div class="max-w-5xl mx-auto px-page-margin py-6 flex items-center justify-center">
+        <p data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant dark:text-dark-on-surface-variant text-center">
+          URLs are fetched transiently and never stored, logged, or used to train models.
+        </p>
+      </div>
+    </footer>
+
+  </div>
+
+  <script>
+    (function () {
+      var form = document.getElementById('summarize-form');
+      var urlInput = document.getElementById('url-input');
+      var loading = document.getElementById('loading-state');
+      var result = document.getElementById('result-section');
+      var summaryText = document.getElementById('summary-text');
+      var resetBtn = document.getElementById('reset-btn');
+
+      function show(el, visible) {
+        el.classList.toggle('hidden', !visible);
+      }
+
+      // Turns the model's text into headings, bullets, and paragraphs.
+      // Uses textContent and createElement only, so no raw HTML is inserted.
+      function renderSummary(text, container) {
+        container.innerHTML = '';
+        var list = null;
+
+        text.split('\n').forEach(function (raw) {
+          var line = raw.trim();
+          if (!line) return;
+
+          if (/^#{1,6}\s/.test(line)) {
+            var h = document.createElement('h3');
+            h.className = 'font-headline text-title-lg text-light-on-surface dark:text-dark-on-surface mt-2';
+            h.textContent = line.replace(/^#{1,6}\s*/, '').replace(/\*/g, '').replace(/:$/, '');
+            container.appendChild(h);
+            list = null;
+          } else if (/^([-*•]|\d+\.)\s+/.test(line)) {
+            if (!list) {
+              list = document.createElement('ul');
+              list.className = 'flex flex-col gap-2 list-disc pl-5 text-body-md text-light-on-surface-variant dark:text-dark-on-surface-variant';
+              container.appendChild(list);
+            }
+            var li = document.createElement('li');
+            li.textContent = line.replace(/^([-*•]|\d+\.)\s+/, '').replace(/\*\*/g, '').replace(/\*/g, '');
+            list.appendChild(li);
+          } else {
+            var p = document.createElement('p');
+            p.className = 'text-body-md text-light-on-surface dark:text-dark-on-surface';
+            p.textContent = line.replace(/\*\*/g, '').replace(/\*/g, '');
+            container.appendChild(p);
+            list = null;
+          }
+        });
+      }
+
+      form.addEventListener('submit', function (e) {
+        e.preventDefault();
+        show(result, false);
+        show(loading, true);
+
+        fetch('/summarize', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ url: urlInput.value })
+        })
+          .then(function (response) { return response.json(); })
+          .then(function (data) {
+            if (data.summary) {
+              renderSummary(data.summary, summaryText);
+            } else {
+              summaryText.textContent = data.error || 'No response.';
+            }
+            show(result, true);
+          })
+          .catch(function () {
+            summaryText.textContent = 'Could not reach the server. Is it running?';
+            show(result, true);
+          })
+          .finally(function () {
+            show(loading, false);
+          });
+      });
+
+      resetBtn.addEventListener('click', function () {
+        show(result, false);
+        urlInput.value = '';
+        urlInput.focus();
+      });
+    })();
+  </script>
+
+</body>
+</html>
